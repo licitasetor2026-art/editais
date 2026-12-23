@@ -28,4 +28,4 @@ Cada edital com data leva um link com `class="cal"` apontando para o app do cale
 - Use `encodeURIComponent` em cada valor e `&amp;` entre eles.
 - Editais sem data (por exemplo, credenciamentos) ficam sem botão.
 
-Ao clicar, o `calendario.js` envia o pedido em segundo plano, confere que entrou e troca o texto do botão por "✅ Adicionado". Nenhuma aba é aberta e não é preciso login.
+Ao clicar, o `calendario.js` envia o pedido em segundo plano, confere que entrou e troca o texto do botão por "✅ Adicionado". Nenhuma aba é aberta e não é preciso login. Ao lado aparece "Retirar": só o mesmo navegador que adicionou consegue retirar, e o que outra pessoa adicionou continua na lista.
