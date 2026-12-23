@@ -26,6 +26,24 @@ Cada edital com data leva um link com `class="cal"` apontando para o app do cale
 - `nome`, `data` (dd/mm/aaaa), `hora` (hh:mm) e `link` (endereço do edital).
 - Sem PNCP, `nome` e `data` são obrigatórios.
 - Use `encodeURIComponent` em cada valor e `&amp;` entre eles.
-- Editais sem data (por exemplo, credenciamentos) ficam sem botão.
+- **Todo edital leva o botão**, inclusive os credenciamentos.
+
+### Credenciamentos
+
+Acrescente `tipo=credenciamento` como primeiro parâmetro. A data é o **prazo final** para se credenciar (não a abertura).
+
+Com prazo final (ex.: "credenciamento aberto até 02/07/2027, 17h"):
+
+```html
+<a class="cal" href="URL_DO_APP?tipo=credenciamento&amp;pncp=...&amp;nome=...&amp;data=02%2F07%2F2027&amp;hora=17%3A00&amp;link=...">Adicionar ao calendário</a>
+```
+
+Sem prazo (credenciamento permanente): não mande `data` nem `hora`. Com PNCP, mande `pncp`; sem PNCP, `nome` é obrigatório.
+
+```html
+<a class="cal" href="URL_DO_APP?tipo=credenciamento&amp;nome=...&amp;link=...">Adicionar ao calendário</a>
+```
+
+O calendário mostra o credenciamento com prazo pela data do prazo final, com aviso 3 dias úteis antes, e o sem prazo numa parte separada, "Credenciamentos sem data", sem aviso.
 
 Ao clicar, o `calendario.js` envia o pedido em segundo plano, confere que entrou e troca o texto do botão por "✅ Adicionado". Nenhuma aba é aberta e não é preciso login. Ao lado aparece "Retirar": só o mesmo navegador que adicionou consegue retirar, e o que outra pessoa adicionou continua na lista.
